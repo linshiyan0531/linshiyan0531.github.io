@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-label="林诗妍的字母头像">
+  <defs>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#F8F0DF" stroke-opacity=".08"/>
+    </pattern>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5E7CF"/>
+      <stop offset="1" stop-color="#E9D2AD"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1125" fill="#0E4D47"/>
+  <rect width="900" height="1125" fill="url(#grid)"/>
+  <path d="M-40 1125C120 940 185 815 205 640C224 470 150 330-40 245" fill="none" stroke="#D77B2B" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M940 1125C780 940 715 815 695 640C676 470 750 330 940 245" fill="none" stroke="#D77B2B" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="58" y="62" width="784" height="1001" rx="42" fill="none" stroke="#F8F0DF" stroke-opacity=".35"/>
+  <text x="94" y="120" fill="#F8F0DF" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="5">PERSONAL ARCHIVE</text>
+  <text x="806" y="120" text-anchor="end" fill="#E7A55B" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="3">2026</text>
+  <path d="M160 930V474C160 313 290 184 450 184C610 184 740 313 740 474V930Z" fill="url(#warm)"/>
+  <circle cx="450" cy="470" r="206" fill="#FFF9EC" fill-opacity=".55"/>
+  <text x="450" y="540" text-anchor="middle" fill="#0E4D47" font-family="Georgia, 'Times New Roman', serif" font-size="218" font-weight="700" letter-spacing="4">LSY</text>
+  <text x="450" y="640" text-anchor="middle" fill="#2C5B53" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="37" letter-spacing="14">林诗妍</text>
+  <path d="M348 716H552" stroke="#D77B2B" stroke-width="4"/>
+  <text x="450" y="766" text-anchor="middle" fill="#456E65" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="24" letter-spacing="3">电子信息工程 · 2026级</text>
+  <text x="94" y="984" fill="#F8F0DF" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="4">KUST / KMUST</text>
+  <text x="806" y="984" text-anchor="end" fill="#B8CEC6" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="3">PORTRAIT</text>
+  <path d="M94 1002H806" stroke="#F8F0DF" stroke-opacity=".25"/>
+  <text x="94" y="1038" fill="#B8CEC6" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="21">把学过的东西，做成一件真的作品。</text>
+</svg>

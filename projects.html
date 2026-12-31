@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目作品｜我的大学生活与专业成长</title>
+  <meta name="description" content="林诗妍的代表作品：用 Python 标准库完成的个人记账与预算分析系统，包含任务、方法、本人贡献和成果。">
+  <meta name="theme-color" content="#0e4d47">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="林诗妍的个人成长档案首页">
+        <span class="brand-mark" aria-hidden="true">林</span>
+        <span class="brand-text">
+          <span class="brand-name">林诗妍</span>
+          <span class="brand-sub">Personal Archive</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">个人介绍</a>
+        <a href="projects.html" aria-current="page">项目作品</a>
+        <a href="contact.html">联系方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">PROJECTS / 项目作品</p>
+        <h1 class="display">把课堂知识，<br>做成一件完整的作品。</h1>
+        <p class="lead">目前最有代表性的一件作品，是一个用 Python 标准库写成的个人记账工具。它让我第一次完整经历“发现问题—设计—实现—验证—说明”的过程。</p>
+        <div class="page-hero-meta" aria-label="页面信息">
+          <span>PROJECT 01 / PYTHON</span>
+          <span>2026年秋</span>
+          <span>课程学习项目</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="container project-article" id="ledger">
+      <div class="project-intro">
+        <div class="project-copy">
+          <p class="project-kicker">REPRESENTATIVE WORK · 01</p>
+          <h2 class="project-title">个人记账<br>与预算分析系统</h2>
+          <p>它从一个很小的生活问题开始：每个月的生活费究竟花到了哪里？等月底发现超支，已经很难调整。我想做一个不需要联网、打开就能用的工具，把“记一笔”变成可以回顾的数据。</p>
+          <p>项目使用 Python 3 和标准库完成。记录、统计、预算提醒、JSON 保存和 CSV 导入导出被放在同一条完整链路里，程序还准备了演示模式和单元测试，方便检查结果。</p>
+
+          <dl class="project-facts">
+            <div>
+              <dt>角色</dt>
+              <dd>课程学习项目</dd>
+            </div>
+            <div>
+              <dt>时间</dt>
+              <dd>2026年秋</dd>
+            </div>
+            <div>
+              <dt>技术</dt>
+              <dd>Python 3 · 仅标准库</dd>
+            </div>
+            <div>
+              <dt>形式</dt>
+              <dd>命令行程序 · 单文件</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="project-visual">
+          <img src="assets/ledger-report.png"
+               alt="个人记账与预算分析系统演示数据A的报告图，收入2700元，支出746.30元，预算使用率93.3%，状态为预警"
+               width="1800" height="1200">
+          <figcaption>演示数据 A 的月度报告。图中的金额、分类占比和预算状态均来自程序实际输出，再整理成可视化图片。</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-section" aria-labelledby="task-title">
+        <div class="project-section-heading">
+          <h2 id="task-title">任务：从日常问题出发</h2>
+          <p>把零散的收支记录整理成可查询、可统计、可保存的数据，并在预算接近上限时给出提醒。</p>
+        </div>
+        <p class="lead">任务看起来简单，真正做起来要考虑不少细节：日期写错怎么办？金额能不能是负数？预算是 800 元，花了 746.30 元时该不该提醒？记录保存在哪里，下次打开还能不能读回来？这些问题推动了后面的设计。</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="method-title">
+        <div class="project-section-heading">
+          <h2 id="method-title">方法：把问题拆成四步</h2>
+          <p>先让数据立得住，再让规则清楚，最后用测试确认每条规则在边界上也成立。</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <span>01 / MODEL</span>
+            <h3>先定数据结构</h3>
+            <p>用 Record 类表示一条记录，统一检查日期、类型、类别和金额；用列表保存记录，用字典保存每月预算和分类合计。</p>
+          </article>
+          <article class="process-card">
+            <span>02 / RULES</span>
+            <h3>把统计规则写清楚</h3>
+            <p>按月份筛选记录，分别累计收入和支出；预算判断按“超支 → 预警 → 正常”的顺序处理，避免边界重复。</p>
+          </article>
+          <article class="process-card">
+            <span>03 / TEST</span>
+            <h3>用测试找边界</h3>
+            <p>为金额、日期、预算 80% 和 100%、CSV 错误行、JSON 读写写了 8 项单元测试，最后全部通过。</p>
+          </article>
+          <article class="process-card">
+            <span>04 / KEEP</span>
+            <h3>让数据留得下来</h3>
+            <p>用 JSON 保存记录、预算和下一个编号；用 CSV 导入导出，导入时逐行检查，并在错误列表里说明原因。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="contribution-title">
+        <div class="project-section-heading">
+          <h2 id="contribution-title">本人贡献</h2>
+        </div>
+        <div class="contribution">
+          <div>
+            <h3>我怎样参与这个项目</h3>
+            <p class="small-note">项目在 AI 编程工具的辅助下完成。我负责问题与功能范围的确认、运行结果核验和文档整理；AI 的使用与核验过程在报告中如实记录。</p>
+          </div>
+          <ul class="contribution-list">
+            <li>确定问题与功能范围：围绕“记录—统计—预算—保存”完成一个完整的小系统，不额外堆叠功能。</li>
+            <li>梳理数据与规则：把日期、金额检查放在数据入口，明确预算 80% 和 100% 两个边界。</li>
+            <li>在 AI 辅助下完成代码实现与调试，并逐项核对终端输出、演示数据和测试结果。</li>
+            <li>整理项目说明、图表和报告，让每个结论都能回到代码或运行结果。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="result-title">
+        <div class="project-section-heading">
+          <h2 id="result-title">成果：能运行，也能验证</h2>
+          <p>项目不只有一个界面，还留下了可以检查的数据、测试和文档。</p>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-card">
+            <strong>2</strong>
+            <span>组内置演示数据</span>
+            <small>预警与超支两种预算场景</small>
+          </div>
+          <div class="metric-card">
+            <strong>8</strong>
+            <span>项单元测试</span>
+            <small>边界、错误输入、JSON / CSV</small>
+          </div>
+          <div class="metric-card">
+            <strong>5</strong>
+            <span>类支出统计</span>
+            <small>分类排行与占比条形图</small>
+          </div>
+          <div class="metric-card">
+            <strong>2</strong>
+            <span>种数据格式</span>
+            <small>JSON 保存，CSV 导入导出</small>
+          </div>
+        </div>
+
+        <div class="evidence-grid">
+          <figure class="evidence-card">
+            <img src="assets/ledger-structure.png"
+                 alt="个人记账与预算分析系统的程序结构图，展示主程序、菜单、账本类、记录类和文件之间的关系"
+                 width="1800" height="1120">
+            <figcaption>图 1 · 程序结构与主要调用关系</figcaption>
+          </figure>
+          <figure class="evidence-card">
+            <img src="assets/ledger-report.png"
+                 alt="2026年3月收支报告图，显示收入2700元、支出746.30元、结余1953.70元，预算使用率93.3%，状态为预警"
+                 width="1800" height="1200">
+            <figcaption>图 2 · 演示数据 A 的月度报告可视化</figcaption>
+          </figure>
+        </div>
+
+        <div class="evidence-links">
+          <a class="text-link" href="assets/ledger-demo.txt" target="_blank" rel="noopener">查看完整运行记录</a>
+          <a class="text-link" href="assets/ledger-structure.png" target="_blank" rel="noopener">打开结构图原图</a>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="code-title">
+        <div class="project-section-heading">
+          <h2 id="code-title">代码片段：预算边界</h2>
+          <p>这段逻辑放在 monthly_summary() 中，负责把本月支出与预算比较。</p>
+        </div>
+
+        <div class="code-panel">
+          <header>
+            <span>personal_ledger.py</span>
+            <span>PYTHON</span>
+          </header>
+          <pre><code>if record.kind == "收入":
+    income += record.amount
+else:
+    expense += record.amount
+    expense_by_category[record.category] = round(
+        expense_by_category.get(record.category, 0.0) + record.amount, 2
+    )
+
+if expense &gt; budget:
+    budget_status = "超支"
+elif budget_usage &gt;= 0.8:
+    budget_status = "预警"
+else:
+    budget_status = "正常"</code></pre>
+        </div>
+        <p class="code-note">为什么要先判断“支出大于预算”，再判断 80%？因为使用率恰好为 100% 时，钱刚好用完但还没有超支，应该显示“预警”；只有超过 100% 才是“超支”。这个边界被写进了测试。</p>
+      </section>
+
+      <section class="project-section" aria-labelledby="lessons-title">
+        <div class="project-section-heading">
+          <h2 id="lessons-title">项目复盘：我学到的三件事</h2>
+        </div>
+        <div class="lesson-grid">
+          <article class="lesson">
+            <span>01 / DATA FIRST</span>
+            <h3>先让数据可靠</h3>
+            <p>如果日期和金额可以随便写，后面的统计就没有意义。把检查放在数据入口，比在每个菜单里分别判断更稳。</p>
+          </article>
+          <article class="lesson">
+            <span>02 / TEST THE EDGE</span>
+            <h3>边界要能被验证</h3>
+            <p>“差不多能用”和“能说明为什么对了”之间，差的是测试。80%、100%、负数金额和错误 CSV 行，都是容易漏掉的地方。</p>
+          </article>
+          <article class="lesson">
+            <span>03 / KEEP IT CLEAR</span>
+            <h3>把界面和规则分开</h3>
+            <p>菜单负责提问和显示，账本类负责统计和存储。这样改一处时，不容易把另一处也弄坏。</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="project-closing">
+        <a class="button button--primary" href="contact.html">如果你想继续交流</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>林诗妍</strong>
+        <span>昆明理工大学 · 电子信息工程 · 2026级</span>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">个人介绍</a>
+        <a href="projects.html">项目作品</a>
+        <a href="contact.html">联系方式</a>
+      </nav>
+      <p class="footer-note">我的大学生活与专业成长<br>——昆明理工大学本科生个人网站</p>
+    </div>
+  </footer>
+</body>
+</html>
